@@ -8,19 +8,11 @@
 using namespace std;
 vector<vector<int>> graphe;
 vector<bool> etat;
-int maxx = 0, minx = 0, maxy = 0, miny = 0;
-struct coordo{
-    int x,y;
-};
-vector<coordo> vache;
+
 void dfs(int debut){
     stack<int> pile;
     pile.push(debut);
     etat[debut] = true;
-    maxx = vache[debut].x;
-    minx = vache[debut].x;
-    maxy = vache[debut].y;
-    miny = vache[debut].y;
     while(!pile.empty()){
         int u = pile.top();
         pile.pop();
@@ -28,12 +20,6 @@ void dfs(int debut){
             if(!etat[voisins]){
                 etat[voisins] = true;
                 pile.push(voisins);
-                int xx = vache[voisins].x;
-                int yy = vache[voisins].y;
-                maxx = max(maxx, xx);
-                minx = min(minx, xx);
-                maxy = max(maxy, yy);
-                miny = min(miny, yy);
             }
         }
     }
@@ -41,17 +27,13 @@ void dfs(int debut){
 
 
 int main() {
-    long long rep = LLONG_MAX;
-    freopen("fenceplan.in", "r", stdin);
-    freopen("fenceplan.out", "w", stdout);
+    freopen("closing.in", "r", stdin);
+    freopen("closing.out", "w", stdout);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n,m;
     cin>>n>>m;
-    vache.resize(n + 1);
-    for(int i = 1; i <= n; i++){
-        cin>>vache[i].x>>vache[i].y;
-    }
+    int nb = n;
     graphe.resize(n + 1);
     etat.assign(n + 1, false);
     for(int i = 1; i <= m; i++){
@@ -60,14 +42,45 @@ int main() {
         graphe[a].push_back(b);
         graphe[b].push_back(a);
     }
+    int total = 0;
     for(int i = 1; i <= n; i++){
         if(!etat[i]){
             dfs(i);
-            long long perimetre = 2 * (maxx - minx) + 2*(maxy - miny);
-            rep = min(rep, perimetre);
+            total +=1;
         }
+        
     }
-    cout<<rep;
+    if(total == 1) cout<<"YES"<<"\n";
+    if(total > 1) cout<<"NO"<<"\n";
+    total = 0;
+    etat.assign(n + 1, false);
+    vector<int> xx;
+    for(int i = 1; i<n; i++){
+        int x;
+        cin>>x;
+        etat[x] = true;
+        xx.push_back(x);
+        for(int i = 1; i <= n; i++){
+            if(!etat[i]){
+                dfs(i);
+                total +=1;
+            }
+        }
+        if(total > 1){
+            cout<<"NO"<<"\n";
+        }else{
+            cout<<"YES"<<"\n";
+        }
+        etat.assign(n + 1, false);
+        for(int i = 0; i < xx.size(); i++){
+            etat[xx[i]] = true;
+        }
+        total = 0;
+
+
+
+    }
+
 
     
 
