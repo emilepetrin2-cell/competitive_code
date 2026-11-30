@@ -1,0 +1,57 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <algorithm>
+
+using namespace std;
+
+const int MAXN = 100005;
+
+vector<vector<int>> graphe(MAXN);
+vector<int> dist(MAXN, -1);
+vector<int> parent(MAXN, -1);
+
+void bfs(int depart){
+
+    queue<int> file;
+
+    file.push(depart);
+    dist[depart] = 0;
+
+    while(!file.empty()){
+
+        int u = file.front();
+        file.pop();
+
+        for(int voisins : graphe[u]){
+
+            if(dist[voisins] == -1){
+
+                dist[voisins] = dist[u] + 1;
+                parent[voisins] = u;
+                file.push(voisins);
+
+            }
+        }
+    }
+}
+
+vector<int> reconstruire(int arrivee){
+
+    vector<int> ordre;
+
+    if(dist[arrivee] == -1){
+        return ordre;
+    }
+
+    int u = arrivee;
+
+    while(u != -1){
+        ordre.push_back(u);
+        u = parent[u];
+    }
+
+    reverse(ordre.begin(), ordre.end());
+
+    return ordre;
+}

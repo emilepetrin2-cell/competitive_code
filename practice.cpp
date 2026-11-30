@@ -4,22 +4,25 @@
 #include <algorithm>
 #include <cstdio>
 #include <climits>
+#include <queue>
 
 using namespace std;
-vector<vector<int>> graphe;
-vector<bool> etat;
+vector<vector<int>> graphe(5);
+vector<int> dist(5, -1);
+vector<int> parent;
 
-void dfs(int debut){
-    stack<int> pile;
-    pile.push(debut);
-    etat[debut] = true;
-    while(!pile.empty()){
-        int u = pile.top();
-        pile.pop();
-        for(int voisins: graphe[u]){
-            if(!etat[voisins]){
-                etat[voisins] = true;
-                pile.push(voisins);
+void bfs (int depart){
+    queue<int> file;
+    file.push(depart);
+    dist[depart] = 0;
+    while(!file.empty()){
+        int u = file.front();
+        file.pop();
+        for(int voisins : graphe[u]){
+            if(dist[voisins] == -1){
+                dist[voisins] = dist[u] + 1;
+                file.push(voisins);
+                parent[voisins] = u;
             }
         }
     }
@@ -31,56 +34,19 @@ int main() {
     freopen("closing.out", "w", stdout);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    int n,m;
-    cin>>n>>m;
-    int nb = n;
-    graphe.resize(n + 1);
-    etat.assign(n + 1, false);
-    for(int i = 1; i <= m; i++){
-        int a,b;
-        cin>>a>>b;
-        graphe[a].push_back(b);
-        graphe[b].push_back(a);
+    graphe[1].push_back(2);
+    graphe[1].push_back(3);
+    graphe[2].push_back(4);
+    graphe[3].push_back(4);
+    
+    vector<int> ordre;
+    bfs(1);
+    int u = 4;
+    while(u != -1){
+        ordre.push_back(u);
+        u = parent[u];
     }
-    int total = 0;
-    for(int i = 1; i <= n; i++){
-        if(!etat[i]){
-            dfs(i);
-            total +=1;
-        }
-        
-    }
-    if(total == 1) cout<<"YES"<<"\n";
-    if(total > 1) cout<<"NO"<<"\n";
-    total = 0;
-    etat.assign(n + 1, false);
-    vector<int> xx;
-    for(int i = 1; i<n; i++){
-        int x;
-        cin>>x;
-        etat[x] = true;
-        xx.push_back(x);
-        for(int i = 1; i <= n; i++){
-            if(!etat[i]){
-                dfs(i);
-                total +=1;
-            }
-        }
-        if(total > 1){
-            cout<<"NO"<<"\n";
-        }else{
-            cout<<"YES"<<"\n";
-        }
-        etat.assign(n + 1, false);
-        for(int i = 0; i < xx.size(); i++){
-            etat[xx[i]] = true;
-        }
-        total = 0;
-
-
-
-    }
-
+    reverse(ordre.begin(), ordre.end());
 
     
 
