@@ -7,8 +7,8 @@
 #include <queue>
 
 using namespace std;
-vector<vector<int>> graphe(5);
-vector<int> dist(5, -1);
+vector<vector<int>> graphe;
+vector<int>dist;
 vector<int> parent;
 
 void bfs (int depart){
@@ -20,34 +20,46 @@ void bfs (int depart){
         file.pop();
         for(int voisins : graphe[u]){
             if(dist[voisins] == -1){
-                dist[voisins] = dist[u] + 1;
-                file.push(voisins);
+                dist[voisins] = dist[u] +1;
                 parent[voisins] = u;
-            }
+                file.push(voisins);
+            } 
         }
     }
 }
 
 
 int main() {
-    freopen("closing.in", "r", stdin);
-    freopen("closing.out", "w", stdout);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    graphe[1].push_back(2);
-    graphe[1].push_back(3);
-    graphe[2].push_back(4);
-    graphe[3].push_back(4);
-    
-    vector<int> ordre;
+    int n,m;
+    cin>>n>>m;
+    graphe.resize(n+1);
+    dist.assign(n+1, -1);
+    parent.assign(n+1, -1);
+    for(int i = 0; i < m; i++){
+        int a,b;
+        cin>>a>>b;
+        graphe[a].push_back(b);
+        graphe[b].push_back(a);
+    }
+    dist[1] = 0;
     bfs(1);
-    int u = 4;
+    vector<int> ordre;
+    int u = n;
     while(u != -1){
         ordre.push_back(u);
         u = parent[u];
     }
-    reverse(ordre.begin(), ordre.end());
 
+    reverse(ordre.begin(), ordre.end());
+    if(dist[n] == -1){
+        cout<<"IMPOSSIBLE";
+    }else{cout<<dist[n] +1<<"\n";
+         for(int i: ordre){
+         cout<<i<<" ";
+    }
+}
     
 
 
