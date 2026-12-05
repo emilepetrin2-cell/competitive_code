@@ -7,28 +7,31 @@
 #include <queue>
 
 using namespace std;
-vector<vector<int>> logo(9,vector<int>(9));
-vector<vector<int>> dist(9, vector<int>(9, -1));
-void bfs(pair<int,int> begin, pair<int,int> end){
-    queue<pair<int,int>> file;
-    file.push(begin);
-    dist[begin.first][begin.second] = 0;
+vector<int> dist(20001, -1);
+void bfs(int debut, int fin){
+    queue<int> file;
+    file.push(debut);
+    dist[debut] = 0;
     while(!file.empty()){
-        pair<int,int>u = file.front();
-        int u1 = u.first;
-        int u2 = u.second;
+        int u = file.front();
         file.pop();
-        int dx[] = {2,2,-2,-2,1,1,-1,-1};
-        int dy[] = {1,-1,-1,1,2,-2,2,-2};
-        for(int i = 0; i < 8; i++){
-            int nx = u1 + dx[i];
-            int ny = u2 + dy[i];
-            if(nx > 0 && ny > 0 && nx <= 8 && ny <= 8){
-                if(dist[nx][ny] == -1){
-                    dist[nx][ny] = dist[u1][u2] + 1;
-                    file.push({nx,ny});
-                }
-            }
+        int v1 = u * 2;
+        int v2 = u -1;
+        if(v1 >= 0 && v1 <= 20000 && dist[v1] == -1 ){
+            file.push(v1);
+            dist[v1] = dist[u] + 1;
+        }
+        if(v2 >= 1 && dist[v2] == -1){
+            file.push(v2);
+            dist[v2] = dist[u] + 1;
+        }
+        if(v1 == fin){
+            cout<<dist[v1];
+            break;
+        }
+        if(v2 == fin){
+            cout<<dist[v2];
+            break;
         }
     }
 
@@ -39,12 +42,9 @@ void bfs(pair<int,int> begin, pair<int,int> end){
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    pair<int,int> debut;
-    pair<int,int> fin;
-    cin>>debut.first>>debut.second;
-    cin>>fin.first>>fin.second;
-    bfs(debut,fin);
-    cout<<dist[fin.first][fin.second];
+    int n,m;
+    cin>>n>>m;
+    bfs(n,m);
 
 
     return 0;
