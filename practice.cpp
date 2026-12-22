@@ -8,79 +8,97 @@
 #include <string>
 
 using namespace std;
-vector<vector<char>> graphe;
+vector<vector<int>> graphe;
 vector<vector<bool>>vue;
-vector<int> parent(8);
-int aire;
-int per;
+vector<vector<bool>> chemain;
+int total = 0;
 
 
 
-void dfs(pair<int,int> debut, int n){
-    vue[debut.first][debut.second] = true;
-    aire +=1;
-    int u1 = debut.first;
-    int u2 = debut.second;
+
+void dfs(int y, int x, int n, int k){
+    vue[y][x] = true;
+    int nombre = graphe[y][x];
+    chemain[y][x] = true;
+    total +=1;
     int dy[] = {-1,1,0,0};
     int dx[] = {0,0,-1,1};
-    int pert = 4;
     for(int i = 0; i < 4; i++){
-        int ny = u1 + dy[i];
-        int nx = u2 + dx[i];
-        if(ny >= 0 && ny < n && nx >=0 && nx < n && graphe[ny][nx] == '#'){
-            pert -=1;
-            pair<int,int> neww;
-            neww.first = ny;
-            neww.second = nx;
-            if(vue[neww.first][neww.second] == false){
-                dfs(neww, n);
-        }
+        int ny = y + dy[i];
+        int nx = x + dx[i];
+        if(ny >= 0 && ny < n && nx >=0 && nx < 10 && graphe[ny][nx] == nombre && vue[ny][nx] == false){
+                dfs(ny,nx,n,k);
     }
    
 
     }
-     per += pert;
 }
 
 int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    freopen("perimeter.in", "r", stdin);
-    freopen("perimeter.out", "w", stdout);
-    int n;
-    cin>>n;
-    graphe.assign(n, vector<char>(n));
-    vue.assign(n, vector<bool>(n, false));
+    freopen("mooyomooyo.in", "r", stdin);
+    freopen("mooyomooyo.out", "w", stdout);
+    int n, k;
+    cin>>n>>k;
+    graphe.assign(n, vector<int>(10));
+    chemain.assign(n, vector<bool>(10));
+    vue.assign(n, vector<bool>(10, false));
     for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            cin>>graphe[i][j];
+        for(int j = 0; j < 10; j++){
+            char nomb;
+            cin>>nomb;
+            int neww = nomb - '0';
+            graphe[i][j] = neww;
         }
     }
-    int rep = 0;
-    int perr = 0;
-    
+    bool changed = true;
+    while(changed){
+        changed = false;
+        vue.assign(n, vector<bool>(10, false));
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < 10; j++){
+                if(graphe[i][j] != 0 && vue[i][j] == false){
+                    total = 0;
+                    chemain.assign(n, vector<bool>(10, false));
+                    dfs(i,j,n,k);
+                    if(total >= k){
+                        changed = true;
+                        for(int i = 0; i < n; i++){
+                            for(int j = 0; j < 10; j++){
+                                if(chemain[i][j] == true){
+                                    graphe[i][j] = 0;
+                                }
+                            }
+                        }
+                    }
 
-    for(int i = 0; i < n; i++){
-        for(int j = 0; j < n; j++){
-            aire = 0;
-            per = 0;
-            if(vue[i][j] == false && graphe[i][j] == '#'){
-                pair<int,int> debut;
-                debut.first = i;
-                debut.second = j;
-                dfs(debut, n);
-                if(aire > rep){
-                     rep = aire;
-                     perr = per;
-                 }else if(aire == rep){
-                      perr = min(per, perr);
                 }
-            
             }
         }
+        for(int i = 0; i < 10; i++){
+                        int ranger = 0;
+                        for(int j = n-1; j >= 0; j--){
+                            if(graphe[j][i] == 0){
+                                ranger += 1;
+                            }else{
+                                graphe[j + ranger][i] = graphe[j][i];
+                                if(ranger > 0){
+                                    graphe[j][i] = 0;
+                                }
+                            }
+                        }
+                    }
+}
+    for(int i = 0; i < n; i++){
+        for(int j = 0; j < 10; j++){
+            cout<<graphe[i][j];
+        }
+    cout<<"\n";
     }
+    
 
-    cout << rep << " " << perr;
+    
     return 0;
     
     
@@ -93,20 +111,3 @@ int main(){
 
 
 
-
-
-///tu fais un dfs classique qui compte le nombre d'élément connexe a chaque groupe. a chaque fois que un groupe est plus grand, tu le supprime en remplaseant par 0. après on part du bas et on fait un vector de taille n et on par de n et a chaqeu zéro 
-
-0
-0
-0
-0 +1 
-2 3
-1 3
-0 +1
-1 2
-0 +1
-1 1
-2 1
-0 + 1
-1 0
