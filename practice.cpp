@@ -13,40 +13,18 @@ int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    cin >> t;
-
-    for(int i = 0; i < t; i++){
-        long long n, s;
-        cin >> n >> s;
-
-        if(n == 1){
-            cout << s << "\n";
-        }else{
-            long long minimum = n * (n + 1) / 2;
-            if(s < minimum){
-             cout << -1 << "\n";
-              continue;
-             }
-
-            long long R = s - minimum;
-
-            long long q = R / n;
-            long long r = R % n;
-
-            for(int j = 1; j <= n; j++){
-                long long nombre = j + q;
-
-                if(j > n - r){
-                    nombre++;
-                }
-
-                cout << nombre << " ";
-            }
-
-            cout << "\n";
+    int n;
+    cin>>n;
+    vector<int> nombre(n+1);
+    for(int i = 1; i <=  n; i++){
+        cin>>nombre[i];
+    }
+    int rep = 0;
+    for(int i = 1; i <=n/2; i++){
+        if(nombre[i] == nombre[n/2 + i]){
+            rep +=2;
         }
     }
-
+    cout<<rep;
     return 0;
 }
