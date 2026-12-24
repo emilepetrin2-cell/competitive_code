@@ -1,0 +1,47 @@
+#include <iostream>
+#include <vector>
+#include <stack>
+#include <algorithm>
+#include <cstdio>
+#include <climits>
+#include <queue>
+#include <string>
+
+using namespace std;
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin>>t;
+    for(int i = 0; i< t; i++){
+        int a,d,l,r,k;
+        cin>>a>>d>>l>>r>>k;
+        int alarme = 0;
+        int total = 0;
+        if(a <= r && a >= l){
+            total = r+1;
+        }else{
+            total = a;
+        }
+        while(alarme < k - 1){
+            total += d;
+            if(total <= r && total >=l){
+                total = r+1;
+                alarme +=1;
+            }else{
+                alarme +=1;
+            }
+        }
+        cout<<total<<"\n";
+    }
+    return 0; 
+}
+
+
+
+
+
+
+ 
+
