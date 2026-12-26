@@ -8,37 +8,49 @@
 #include <string>
 
 using namespace std;
-bool comparer(string a, string b){
-    int A = count(a.begin(), a.end(), '#');
-    int B = count(b.begin(), b.end(), '#');
-    return A < B;
-}
+
+
 int main(){
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int t;
     cin>>t;
-    for(int i = 0; i < t; i++){
-        int n,m;
-        cin>>n>>m;
-        vector<string> ranger(n,string(m,'.'));
-        for(int j = 0; j < n; j++){
-            cin>>ranger[j];
+    for(int x = 0; x < t; x++){
+        int n;
+        cin>>n;
+        vector<int> nombre(n);
+        for(int i = 0; i < n; i++){
+            cin>>nombre[i];
         }
-        sort(ranger.begin(), ranger.end(), comparer);
-        bool valide = true;
-        for(int j = 0; j < n -1; j++){
-            for(int x = 0; x < m; x++){
-                if(ranger[j][x] == '#' && ranger[j+1][x] == '.'){
+            int total = 0;
+            bool valide = true;
+
+            for (int i = 0; i < n - 1; i++) {
+                if (abs(nombre[i] - nombre[i + 1]) > 1) {
                     valide = false;
+                    break;
                 }
             }
-        }
-        if(valide) cout<<"YES"<<"\n";
-        else cout<<"NO"<<"\n";
 
+            if (!valide) {
+                cout << -1 << '\n';
+                continue;
+            }
+
+            for (int i = 0; i < n; i++) {
+                bool gauche = i > 0 && nombre[i - 1] < nombre[i];
+                bool droite = i < n - 1 && nombre[i + 1] < nombre[i];
+
+                if (!gauche && !droite) {
+                    total++;
+                }
+            }
+
+            cout << total << '\n';
+
+    
     }
-    return 0; 
+    return 0;
 }
 
 
