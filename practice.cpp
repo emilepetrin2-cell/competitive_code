@@ -9,54 +9,57 @@
 
 using namespace std;
 
-
-int main(){
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int t;
-    cin>>t;
-    for(int x = 0; x < t; x++){
+    cin >> t;
+    int rep = 0;
+    for (int x = 0; x < t; x++)
+    {
+        rep = 0;
         int n;
-        cin>>n;
-        vector<int> nombre(n);
-        for(int i = 0; i < n; i++){
-            cin>>nombre[i];
+        cin >> n;
+        if (n == 1)
+        {
+            int nombre;
+            cin >> nombre;
+            cout << 0 << "\n";
+            continue;
         }
-            int total = 0;
-            bool valide = true;
-
-            for (int i = 0; i < n - 1; i++) {
-                if (abs(nombre[i] - nombre[i + 1]) > 1) {
-                    valide = false;
+        vector<int> nombre(n);
+        for (int i = 0; i < n; i++)
+        {
+            cin >> nombre[i];
+        }
+        for (int i = n - 1; i >= 0; i--)
+        {
+            int cible = nombre[i];
+            bool trouve = false;
+            for (int j = 0; j < nombre.size(); j++)
+            {
+                int total = cible - nombre[j];
+                for (int z = 0; z < nombre.size(); z++)
+                {
+                    if (total - nombre[z] == 0)
+                    {
+                        rep += 1;
+                        trouve = true;
+                        nombre.erase(nombre.begin() + i);
+                        break;
+                    }
+                }
+                if (trouve)
+                {
                     break;
                 }
             }
 
-            if (!valide) {
-                cout << -1 << '\n';
-                continue;
-            }
-
-            for (int i = 0; i < n; i++) {
-                bool gauche = i > 0 && nombre[i - 1] < nombre[i];
-                bool droite = i < n - 1 && nombre[i + 1] < nombre[i];
-
-                if (!gauche && !droite) {
-                    total++;
-                }
-            }
-
-            cout << total << '\n';
-
-    
+            
+        }
+        cout << rep << "\n";
     }
+
     return 0;
 }
-
-
-
-
-
-
- 
-
